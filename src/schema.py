@@ -157,7 +157,7 @@ class Schema:
                 continue
             return {"@type": "HowTo", "@id": url + "#howto", "name": text(m.group(1)), "inLanguage": "en-US",
                     "isPartOf": {"@id": url + "#webpage"}, "tool": {"@type": "HowToTool", "name": name},
-                    "step": [{"@type": "HowToStep", "position": i, "name": re.split(r"(?<=[.!?])\s", t, 1)[0][:110],
+                    "step": [{"@type": "HowToStep", "position": i, "name": re.split(r"(?<=[.!?])\s", t, 1)[0],
                               "text": t, "url": url + "#tool"} for i, t in enumerate(steps, 1)]}
         return None
 

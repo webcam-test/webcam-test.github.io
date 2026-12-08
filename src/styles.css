@@ -98,6 +98,7 @@ img,svg{display:block}
 img{max-width:100%;height:auto}
 button,input,select,textarea{font-family:inherit;font-size:100%;margin:0}
 option{font-family:inherit;font-size:inherit}
+::placeholder{color:var(--text-muted);opacity:1}
 /* Pin the rest of the form-control and table typography that browsers
    otherwise supply from their own UA stylesheet (same values they render
    with today), so every browser draws these identically. */
@@ -140,8 +141,6 @@ header{background:rgba(255,255,255,.85);border-bottom:1px solid var(--border)}
 nav.top-nav{max-width:1280px;margin:0 auto;padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1.25rem}
 .logo{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.15rem;color:var(--text);flex:none}
 .logo:hover{text-decoration:none}
-.logo-icon{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));display:flex;align-items:center;justify-content:center;color:#fff}
-.logo-icon svg{width:19px;height:19px}
 
 /* Header nav: logo + category strip share one .top-nav row (see
    template.html) — same Priority+ pattern as passwordhive's own nav (see
@@ -158,7 +157,7 @@ nav.top-nav{max-width:1280px;margin:0 auto;padding:1rem 1.5rem;display:flex;alig
 .tools-menu.open{display:block}
 /* Mega-menu: a colored header (cluster icon + label + tagline, from
    CATEGORY_GROUPS) sits above the 2-column link list. */
-.cat-menu{max-width:min(460px,90vw)}
+.cat-menu{max-width:min(460px,90vw);overflow-y:auto;overscroll-behavior:contain}
 .menu-panel-header{display:flex;align-items:flex-start;gap:.7rem;padding:.15rem .4rem .75rem;margin-bottom:.6rem;border-bottom:1px solid var(--border)}
 .menu-panel-icon{flex:none;width:36px;height:36px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent-light)}
 .menu-panel-icon svg{width:18px;height:18px}
@@ -245,7 +244,6 @@ body.drawer-open{overflow:hidden}
 .page-hero{max-width:1280px;padding-bottom:0}
 .hero h1{font-size:clamp(1.9rem,5vw,3rem);font-weight:700;color:var(--text);margin-bottom:.75rem;line-height:1.15}
 .hero .subtitle{font-size:1.1rem;color:var(--text-secondary);margin:0 auto 1.25rem}
-.hero .subtitle a{text-decoration:underline;text-underline-offset:2px}
 
 /* ---------- AdSense slots (render_adsense_body()/render_adsense_header()/
    render_adsense_footer() in generate.py) — ported from passwordhive's own
@@ -331,8 +329,8 @@ body.drawer-open{overflow:hidden}
 
 /* ---------- Stat tiles (specs/resolution/fps readouts) ---------- */
 .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.65rem;margin-bottom:1rem}
-.stat-tile{background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.7rem .8rem;text-align:center}
-.stat-tile .stat-value{display:block;font-family:var(--font-mono);font-weight:700;font-size:1.15rem;color:var(--text)}
+.stat-tile{background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.7rem .5rem;text-align:center;min-width:0;container-type:inline-size}
+.stat-tile .stat-value{display:block;font-family:var(--font-mono);font-weight:700;font-size:1.15rem;color:var(--text);overflow-wrap:anywhere}
 .stat-tile .stat-label{display:block;font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted);margin-top:.25rem}
 .stat-tile.highlight{border-color:var(--accent);background:var(--accent-softer)}
 
@@ -341,6 +339,8 @@ body.drawer-open{overflow:hidden}
 .info-row{display:flex;justify-content:space-between;gap:1rem;padding:.65rem .9rem;font-size:.88rem;border-bottom:1px solid var(--border)}
 .info-row:last-child{border-bottom:none}
 .info-row:nth-child(even){background:var(--bg-alt)}
+#codecSupportTable .info-label{min-width:0;overflow-wrap:anywhere}
+#codecSupportTable .info-value{flex:none}
 .info-row .info-label{color:var(--text-secondary)}
 .info-row .info-value{font-family:var(--font-mono);color:var(--text);font-weight:600;text-align:right}
 /* Section label above a JS-templated step list (permissions-guide platform
@@ -446,6 +446,7 @@ body.drawer-open{overflow:hidden}
 .ladder-item.best{border-color:var(--accent);background:var(--accent-softer)}
 .ladder-item.failed{border-color:rgba(248,113,113,.35);background:var(--danger-bg)}
 .ladder-item.current{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.ladder-item>*{min-width:0;overflow-wrap:anywhere}
 .ladder-item .ladder-name{font-weight:600;color:var(--text)}
 .ladder-item .ladder-dims{font-family:var(--font-mono);color:var(--text-secondary)}
 .ladder-item.clickable{cursor:pointer}
@@ -569,6 +570,8 @@ footer{background:var(--bg-alt);border-top:1px solid var(--border)}
      reads as one deliberate column rather than a wrap side-effect. */
   .media-controls{flex-direction:column;align-items:stretch}
   .media-controls>*{width:100%}
+  /* flex:1 would collapse the select's height in a column. */
+  .media-controls .device-select{flex:none}
 }
 
 /* ---------- Utility helpers (migrated from inline style="" attributes) ----------
@@ -817,3 +820,6 @@ main section[id],main h3[id],main h4[id]{scroll-margin-top:.5rem}
 
 /* Links inside running text are underlined so they don't rely on colour alone (a11y link-in-text-block). */
 .article p a,.article li a,.hero .subtitle a,.author-roles a{text-decoration:underline;text-underline-offset:2px}
+/* Narrow stat tiles use smaller type so words like "Continuous" or
+   "environment" stay inside the tile. */
+@container (max-width:124px){.stat-tile .stat-value.stat-value{font-size:.8rem}}

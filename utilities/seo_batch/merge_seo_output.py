@@ -86,6 +86,14 @@ def stamp_svg_site_metadata(svg_path, alt, caption, site, image_url=None):
     with open(svg_path, encoding="utf-8") as f:
         svg = f.read()
 
+    # The home page is always the bare origin; the infographic kit writes it
+    # with a trailing slash.
+    home = site["site_url"].rstrip("/")
+    if home + "/<" in svg:
+        svg = svg.replace(home + "/<", home + "<")
+        with open(svg_path, "w", encoding="utf-8") as f:
+            f.write(svg)
+
     # Newer seo-optimizer runs (--infographic-brand webcamtest) already write the
     # full site block (creator/publisher/rights/source/identifier/WebStatement)
     # themselves. Stamping again would duplicate every field, so only correct

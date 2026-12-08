@@ -70,7 +70,6 @@ CLUSTER_ICONS = {
 
 CHECK_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>'
 CHEVRON_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>'
-CAMERA_LOGO_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>'
 CLOSE_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12" stroke-linecap="round"/></svg>'
 HAMBURGER_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/></svg>'
 
@@ -238,7 +237,36 @@ def render_tool_card_body(tool):
     layout = card.get("layout", "raw")
     if layout != "raw":
         raise ValueError("Unknown card layout: %r on tool %r (only 'raw' is implemented on this site)" % (layout, tool.get("slug")))
-    return tile_tall_panel(card.get("fields_html", ""))
+    return add_semantics(tile_tall_panel(card.get("fields_html", "")))
+
+
+# Checkbox rows are plain <div class="tool-options"> in the content files, with
+# no nested <div>s.
+TOOL_OPTIONS_RE = re.compile(r'<div class="(tool-options[^"]*)"([^>]*)>((?:(?!<div\b).)*?)</div>', re.S)
+MEDIA_TAG_RE = re.compile(r'<(video|audio)\b([^>]*)>')
+MEDIA_NAMES = {
+    "videoA": "Camera A live preview", "videoB": "Camera B live preview",
+    "beforeVideo": "Unfiltered camera preview", "afterVideo": "Filtered camera preview",
+    "mirroredVideo": "Mirrored camera preview", "naturalVideo": "Natural camera preview",
+    "recordingPlayback": "Recorded video playback", "rawPlayback": "Unprocessed recording playback",
+    "processedPlayback": "Processed recording playback", "customPlayback": "Custom settings recording playback",
+}
+
+
+def add_semantics(fields_html):
+    """Markup-only additions applied at build time: checkbox rows become named
+    <fieldset> groups, and every <video>/<audio> gets an accessible name."""
+    out = TOOL_OPTIONS_RE.sub(r'<fieldset class="\1"\2><legend class="sr-only">Options</legend>\3</fieldset>', fields_html)
+
+    def name(m):
+        tag, attrs = m.group(1), m.group(2)
+        if "aria-label" in attrs or "aria-hidden" in attrs:
+            return m.group(0)
+        found = ID_ATTR_RE.search(attrs)
+        label = MEDIA_NAMES.get(found.group(1) if found else "", "Live camera preview" if tag == "video" else "Audio playback")
+        return '<%s%s aria-label="%s">' % (tag, attrs, label)
+
+    return MEDIA_TAG_RE.sub(name, out)
 
 
 # ---------------------------------------------------------------------------
@@ -349,7 +377,7 @@ def updated_line(page_id, modified):
 def json_ld_graph(nodes):
     """One <script> holding a linked @graph (see schema.py); it lives in <head>."""
     return '<script type="application/ld+json">%s</script>' % json.dumps(
-        {"@context": "https://schema.org", "@graph": nodes}, ensure_ascii=False).replace("</", "<\\/")
+        {"@context": "https://schema.org", "@graph": nodes}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
 # ---------------------------------------------------------------------------
@@ -460,12 +488,10 @@ def render_main_sections(tool, site):
     and passwordhive's own render_main_sections() shows it unconditionally
     for the same reason.
 
-    Carries the "body"/"footer" AdSense slots (see ADSENSE_SLOTS), same
-    placement logic as passwordhive: body is spliced before the first
-    tool's <h2> (in the same section, not a section of its own — splitting
-    chunks[0] apart at its own <h2> with H2_SPLIT_RE, splicing the ad in
-    between, then rendering the whole thing as one section like any other
-    chunk), footer sits unconditionally at the very end, after FAQ. The
+    Carries the "body"/"footer" AdSense slots (see ADSENSE_SLOTS): body sits
+    before the tool's first <h2>, at the end of the intro card (or on its own
+    when there is no intro), footer sits unconditionally at the very end,
+    after FAQ. The
     Comentario comments widget (see render_comments_section()) renders
     unconditionally after that, matching the legacy site's own
     Ad -> Comments order."""
@@ -493,12 +519,21 @@ def render_main_sections(tool, site):
         parts.append(render_toc(toc_entries))
         for i, chunk in enumerate(chunks):
             if i == 0:
-                lead_and_rest = H2_SPLIT_RE.split(chunk, maxsplit=1)
-                if len(lead_and_rest) == 2:
-                    lead, rest = lead_and_rest
-                    chunk = lead + render_adsense_body() + rest
-                else:
-                    chunk = chunk + render_adsense_body()
+                # The intro before the first <h2> gets its own card, so every
+                # <h2> card starts with its header strip.
+                m = H2_TAG_RE.search(chunk)
+                lead, chunk = (chunk[:m.start()], chunk[m.start():]) if m else (chunk, "")
+                ad = render_adsense_body()
+                if lead.strip():
+                    parts.append(
+                        '<div class="block"><div class="block-inner"><div class="content-card"><div class="article">%s</div></div></div></div>'
+                        % (lead + ad)
+                    )
+                    section_count += 1
+                elif ad:
+                    parts.append('<div class="block-inner">%s</div>' % ad)
+                if not chunk:
+                    continue
             cls = "block alt" if section_count % 2 == 1 else "block"
             # The section itself carries the name (id = slug of its own <h2>); the
             # heading is <slug>-heading and labels it.
@@ -668,7 +703,7 @@ def render_mobile_drawer(site, by_slug):
         '<div class="nav-drawer-backdrop" id="navDrawerBackdrop" hidden></div>'
         '<div class="nav-drawer" id="navDrawer" role="dialog" aria-modal="true" aria-label="Site navigation" hidden>'
         '<div class="nav-drawer-header">'
-        '<a href="/" class="logo"><img src="/logo.webp" width="162" height="34" alt="%s logo"></a>'
+        '<a href="/" class="logo"><img src="/logo.webp" alt="%s logo" width="162" height="34"></a>'
         '<button type="button" class="nav-drawer-close" id="navDrawerClose" aria-label="Close menu">%s</button>'
         '</div>'
         '<div class="nav-drawer-body">'
@@ -1092,7 +1127,14 @@ def build_critical_css(by_slug, site, tools, template, template_page, styles_min
 
             tool_css_parts = [extract(slug) for slug in CRITICAL_TOOL_SOURCES]
             page_css_parts = [extract(slug) for slug in CRITICAL_PAGE_SOURCES]
-    return dedupe_css("\n".join(tool_css_parts)), dedupe_css("\n".join(page_css_parts))
+    return tuple(strip_container_queries(dedupe_css("\n".join(p))) for p in (tool_css_parts, page_css_parts))
+
+
+def strip_container_queries(css):
+    """The W3C Nu checker rejects container queries in an inline <style>, and
+    they only fine-tune stat-tile type, so they stay in styles.min.css alone."""
+    css = re.sub(r"@container[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}", "", css)
+    return re.sub(r";container-type:inline-size|container-type:inline-size;?", "", css)
 
 
 # ---------------------------------------------------------------------------
@@ -1138,7 +1180,7 @@ def write_redirect_stubs(site, tools, pages, out_dir):
         with open(os.path.join(out_dir, "%s.html" % old), "w") as f:
             f.write(
                 '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
-                '<meta name="viewport" content="width=device-width,initial-scale=1">'
+                '<meta name="viewport" content="width=device-width,initial-scale=1.0">'
                 '<title>Page moved</title>'
                 '<link rel="canonical" href="%(t)s">'
                 '<meta http-equiv="refresh" content="0; url=%(t)s">'

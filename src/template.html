@@ -52,7 +52,7 @@
 <a href="#main-content" class="skip-link">Skip to content</a>
 <header>
     <nav class="top-nav" aria-label="Primary navigation">
-        <a href="/" class="logo"><img src="/logo.webp" width="162" height="34" alt="{{SITE_NAME}} logo"></a>
+        <a href="/" class="logo"><img src="/logo.webp" alt="{{SITE_NAME}} logo" width="162" height="34"></a>
         {{CATEGORY_DROPDOWNS}}{{MORE_MENU}}
         <button type="button" class="nav-hamburger" id="navHamburgerBtn" aria-expanded="false" aria-controls="navDrawer" aria-label="Open menu">{{HAMBURGER_ICON}}</button>
     </nav>
@@ -61,20 +61,22 @@
 
 <main id="main-content" data-cluster="{{CLUSTER}}">
     {{BREADCRUMBS}}
-    <section class="hero" aria-labelledby="page-title">
+    <section class="centerpiece" aria-labelledby="page-title">
+    <div class="hero">
         <h1 id="page-title">{{H1}}</h1>
         <p class="subtitle">{{SUBTITLE}}</p>
-    </section>
+    </div>
 
     {{ADSENSE_HEADER}}
 
-    <section class="tool-section" id="tool" aria-labelledby="page-title">
+    <div class="tool-section" id="tool">
         <form class="tool-grid" aria-labelledby="page-title" data-mode="{{TOOL_MODE}}" data-layout="{{TOOL_LAYOUT}}"{{TOOL_DATA_ATTRS}} novalidate>
             <div class="tool-error" id="toolError" role="alert"></div>
             {{TOOL_CARD_BODY}}
         </form>
         {{TOOL_WARNING}}
         {{CODE_SNIPPET}}
+    </div>
     </section>
 
 {{MAIN_SECTIONS}}
@@ -84,7 +86,7 @@
 <footer>
     <div class="footer-inner">
         <div class="footer-brand-row">
-            <a href="/" class="footer-logo"><img src="/logo.webp" width="162" height="34" alt="{{SITE_NAME}} logo"></a>
+            <a href="/" class="footer-logo"><img src="/logo.webp" alt="{{SITE_NAME}} logo" width="162" height="34"></a>
             <p class="footer-tagline">{{FOOTER_TAGLINE}}</p>
         </div>
         <nav class="footer-mega" id="all-tools" aria-label="Site map">

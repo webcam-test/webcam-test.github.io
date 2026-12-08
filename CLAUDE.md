@@ -229,6 +229,16 @@ SEO 100. What got it there, so it isn't undone:
 - When measuring locally, use a gzip-enabled server and run Lighthouse serially: `python3 -m http.server` sends no compression
   and drops connections under parallel runs (ERR_CONNECTION_RESET shows up as a false best-practices failure).
 
+## SEO/HTML audit (2026-12-08)
+
+Checklist and findings: `utilities/seo_audit/CHECKLIST.md`. Rules to keep:
+- The intro before the first article `<h2>` is its own card, so every `<h2>` card starts with its header strip.
+- Tool pages wrap H1, intro and tool in `<section class="centerpiece">`. `add_semantics()` in `generate.py` turns
+  `.tool-options` rows into `<fieldset>`s (keep them free of nested `<div>`s) and names `<video>`/`<audio>`.
+- `.cat-menu` scrolls inside itself (max height set in `nav.js`) so short screens can reach every link.
+- Container queries stay out of the inlined critical CSS (`strip_container_queries()`): the Nu checker rejects them.
+- The home URL is the bare origin everywhere, including SVG metadata (`merge_seo_output.py` normalizes it).
+
 ## AdSense
 
 Real ad units carried over from the old `legacy-bootstrap-site/` (client `ca-pub-5426315045205785`,

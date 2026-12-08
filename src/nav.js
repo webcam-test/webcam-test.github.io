@@ -16,6 +16,9 @@ function initCategoryDropdowns() {
   function positionMenu(b, menu) {
     var rect = b.getBoundingClientRect();
     menu.style.top = (rect.bottom + 8) + 'px';
+    // Short screens (phones in landscape): the panel scrolls inside itself,
+    // because scrolling the page closes it.
+    if (menu.classList.contains('cat-menu')) menu.style.maxHeight = Math.max(160, window.innerHeight - rect.bottom - 16) + 'px';
     menu.style.left = '0px'; // measure at full available width, not at a stale left
     menu.style.left = Math.max(8, Math.min(rect.left, window.innerWidth - menu.offsetWidth - 8)) + 'px';
   }
