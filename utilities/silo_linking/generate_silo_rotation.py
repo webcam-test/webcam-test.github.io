@@ -11,7 +11,8 @@ shared core.py used by several other sites in that monorepo) — this site is
 moving to its own standalone repo (webcam-test.github.io), so it needs its
 own copy of whatever engine logic it actually uses, same as mic-tests.
 
-Two independent pillar clusters — Camera and Audio — covering all 44 tools.
+Two independent pillar clusters — Camera and Audio — covering all 41 tools (the 6 Camera
+Reference article pages were deleted on 2026-12-11; see CLAUDE.md).
 Per cluster:
   Pillar     -> 1 page        slot_a: single link down, always to the
                                first sub-silo in the month's order (hoards authority via
@@ -30,9 +31,9 @@ Per cluster:
 
 Anchor text rotates monthly per (source page, slot) among ANCHOR_VARIANTS'
 4-5 hand-picked phrases per target tool. Sentence templates (6 per family) are grouped into
-exactly two families: "live_test" for the 37 tools that acquire a real
-camera/mic via getUserMedia, and "guide" for the 7 reference/how-to pages
-that don't touch a device.
+exactly two families: "live_test" for the 40 tools that acquire a real
+camera/mic via getUserMedia, and "guide" for the used-phone inspection
+checklist (the only remaining checklist-style page).
 
 HTML files are patched in-place using comment markers:
   <!-- SILO_START:slot_a -->sentence with link<!-- SILO_END:slot_a -->
@@ -70,7 +71,6 @@ CLUSTERS = [
         "pillar": {"file": "index.html", "anchor": "webcam test", "url": "/"},
         "subsilos": [
             {"file": "webcam-live-filter-preview.html", "anchor": "webcam filters", "url": "/webcam-live-filter-preview"},
-            {"file": "use-phone-as-webcam-guide.html", "anchor": "use phone as webcam", "url": "/use-phone-as-webcam-guide"},
             {"file": "webcam-video-recorder-online.html", "anchor": "webcam video recorder", "url": "/webcam-video-recorder-online"},
             {"file": "front-camera-test-online.html", "anchor": "front camera test", "url": "/front-camera-test-online"},
             {"file": "webcam-mirror-vs-natural-view-test.html", "anchor": "webcam mirror test", "url": "/webcam-mirror-vs-natural-view-test"},
@@ -84,13 +84,6 @@ CLUSTERS = [
                 {"file": "webcam-low-light-noise-test.html", "anchor": "webcam low light test", "url": "/webcam-low-light-noise-test"},
                 {"file": "webcam-color-accuracy-test.html", "anchor": "webcam color test", "url": "/webcam-color-accuracy-test"},
                 {"file": "webcam-zoom-test-online.html", "anchor": "webcam zoom test", "url": "/webcam-zoom-test-online"},
-            ],
-            [
-                {"file": "camera-permissions-guide-windows-mac-android-ios.html", "anchor": "camera permissions", "url": "/camera-permissions-guide-windows-mac-android-ios"},
-                {"file": "webcam-not-working-troubleshooting-guide.html", "anchor": "webcam not working", "url": "/webcam-not-working-troubleshooting-guide"},
-                {"file": "webcam-resolution-standards-reference.html", "anchor": "webcam resolution chart", "url": "/webcam-resolution-standards-reference"},
-                {"file": "webcam-specs-comparison-database.html", "anchor": "webcam specs comparison", "url": "/webcam-specs-comparison-database"},
-                {"file": "camera-test-vs-webcam-test-explained.html", "anchor": "camera test vs webcam test", "url": "/camera-test-vs-webcam-test-explained"},
             ],
             [
                 {"file": "webcam-photo-capture-online.html", "anchor": "webcam photo capture", "url": "/webcam-photo-capture-online"},
@@ -151,7 +144,7 @@ CLUSTERS = [
 # <h2> (e.g. "Live Camera Preview", "Recording") — so a flat h2-index of
 # 0/1/2 would land inside the TOOL CARD on any page whose card has >=1 panel
 # heading, not in the article prose. Real per-tool card <h2> counts range
-# from 1 to 3 (checked across all 44 content/<slug>.json's own
+# from 1 to 3 (checked across all content/<slug>.json's own
 # card.fields_html) — there's no fixed offset that works for every page.
 #
 # slot_a lands on the subtitle paragraph (<h1> immediately followed by
@@ -266,13 +259,6 @@ ANCHOR_VARIANTS: dict = {
     "phone flashlight test": ["phone flashlight test", "phone camera flash torch test", "test your phone's camera flash", "check phone torch and flash", "flash and torch test"],
     "phone camera orientation test": ["phone camera orientation test", "check phone camera rotation", "camera orientation and rotation checker", "phone camera landscape portrait test", "camera orientation test"],
     "check used phone camera": ["check used phone camera", "used phone camera inspection checklist", "inspect a secondhand phone's camera", "buying a used phone camera checklist"],
-    # --- Camera Reference ---
-    "use phone as webcam": ["use phone as webcam", "turn your phone into a webcam", "how to use phone as webcam guide", "phone as webcam setup guide", "use your phone as a webcam guide"],
-    "camera permissions": ["camera permissions", "camera permissions guide", "fix blocked camera permissions", "camera and microphone permissions guide"],
-    "webcam not working": ["webcam not working", "webcam not working troubleshooting guide", "fix webcam not working issues", "camera troubleshooting guide", "webcam troubleshooting guide"],
-    "webcam resolution chart": ["webcam resolution chart", "webcam resolution standards reference", "video resolution comparison chart", "camera resolution standards guide"],
-    "webcam specs comparison": ["webcam specs comparison", "webcam specs comparison database", "compare webcam specifications", "camera specs reference database"],
-    "camera test vs webcam test": ["camera test vs webcam test", "camera test vs webcam test explained", "difference between camera test and webcam test", "camera testing terminology explained"],
     # --- Audio ---
     "microphone test": ["microphone test", "free microphone test online", "test my microphone", "check microphone input levels"],
     "speaker test": ["speaker test", "free speaker test online", "test your speakers", "check speaker output quality"],
@@ -297,12 +283,6 @@ ANCHOR_VARIANTS: dict = {
 # ---------------------------------------------------------------------------
 
 _GUIDE_ANCHORS = {
-    "use phone as webcam",
-    "camera permissions",
-    "webcam not working",
-    "webcam resolution chart",
-    "webcam specs comparison",
-    "camera test vs webcam test",
     "check used phone camera",
 }
 

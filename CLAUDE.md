@@ -5,9 +5,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Project Overview
 
 **WebcamTest** is a static website served from `webcam-test.github.io` (no custom domain — see
-"Domain" below). It provides 44 browser-based camera and audio testing tools (webcam test,
+"Domain" below). It provides 41 browser-based camera and audio testing tools (webcam test,
 microphone test, resolution/FPS checkers, phone-camera tools, hearing test, etc.) using
-`getUserMedia`/`MediaRecorder`/Web Audio APIs.
+`getUserMedia`/`MediaRecorder`/Web Audio APIs. The 6 "Camera Reference" article pages were deleted on
+2026-12-11 (see "Article pages removed" below).
 
 As of 2026-09-01 the site runs on a **JSON-driven build pipeline** (`src/` → `public/`), replacing
 the old hand-authored site (Bootstrap 5.3.3 + Webpack, 19 tool/info pages). The old site is
@@ -116,7 +117,7 @@ Single source of truth per tool, modeled on the `passwordhive`/`hexcalculator` p
 - **`src/content/pages/`** — none currently; the 5 info pages (about/contact/privacy/terms/sitemap)
   are driven by `src/data/pages.json`, itself built from constants in `build_data.py`, not
   individual JSON files.
-- **`src/template.html`** — shared template for the 44 tool pages.
+- **`src/template.html`** — shared template for the 41 tool pages.
 - **`src/template-page.html`** — shared template for the 5 info pages.
 - **`src/template-404.html`** — the 404 page template.
 - **`src/static/`** — binary/opaque assets that can't be derived from `site.json`: currently just
@@ -187,9 +188,7 @@ links. Her photo is not used; the box shows initials, like MouseTester.
   `<main data-cluster>` (camera, phone, guide book, microphone). H3s get a viewfinder marker, bullets are REC dots,
   numbered steps are frame-counter badges, tables get a violet head, figures are framed. The FAQ is a card with "Q"
   badges. The author box and comments share the header strip.
-- If you change an article's `<h2>` wording, its section name changes too, and old `#…` links to it stop working. The
-  troubleshooting guide's card links to its sections by name (`fix-camera-access-in-your-windows-and-mac-privacy-settings`,
-  etc.), so update its card if those headings change.
+- If you change an article's `<h2>` wording, its section name changes too, and old `#…` links to it stop working.
 
 ## Tool features from the seo-optimizer configs (2026-10-10)
 
@@ -239,6 +238,40 @@ Checklist and findings: `utilities/seo_audit/CHECKLIST.md`. Rules to keep:
 - Container queries stay out of the inlined critical CSS (`strip_container_queries()`): the Nu checker rejects them.
 - The home URL is the bare origin everywhere, including SVG metadata (`merge_seo_output.py` normalizes it).
 
+## Article pages removed (2026-12-11)
+
+The 6 "Camera Reference" (nav "Guides") pages were article/reference pages, not tools, and were deleted:
+`use-phone-as-webcam-guide`, `camera-permissions-guide-windows-mac-android-ios`,
+`webcam-not-working-troubleshooting-guide`, `camera-test-vs-webcam-test-explained`,
+`webcam-resolution-standards-reference`, `webcam-specs-comparison-database`.
+
+Why: in Search Console (12 months to 2026-12-10) none had a search query of its own; the troubleshooting guide only
+appeared as a sitelink under the home page. Three targeted keywords with no Keyword Planner volume (camera test vs
+webcam test, webcam resolution chart, webcam specs comparison). Their URLs now 404 by decision: no redirect stubs.
+
+What was changed, so it can be undone:
+- Deleted `src/content/<slug>.json` for all 6 and their `utilities/tool_buildout/write_*.py` authoring scripts
+  (`write_camera_permissions_guide.py`, `write_camera_test_vs_webcam_test_explained.py`,
+  `write_use_phone_as_webcam_guide.py`, `write_webcam_not_working_troubleshooting_guide.py`,
+  `write_webcam_resolution_standards_reference.py`, `write_webcam_specs_comparison_database.py`).
+- `src/build_data.py`: removed them from the page order list, nav names, footer anchors, `SITEMAP_ANCHORS`, and the
+  whole `camera-reference` entry in `CATEGORY_GROUPS`.
+- `utilities/silo_linking/generate_silo_rotation.py`: removed the `use-phone-as-webcam-guide` Camera sub-silo and the
+  supporting group of the other 5 (sub-silo *i* pairs with group *i*, so both went), plus their `ANCHOR_VARIANTS` and
+  `_GUIDE_ANCHORS` entries.
+- Google Ads keyword research: removed from `WEBCAMTEST_PAGES` and `keywords_multilang.json` (all 31 languages), and
+  their rows were stripped from the older workbooks in `output/` (31 Aug English, 9 Dec multi-language volumes and
+  MERGED; the MERGED file's Summary sheet totals still include them). A fresh 38-page run is
+  `output/webcamtest_multilang_{volumes_global,MERGED}_20261211_*.xlsx`.
+- Kept on purpose: the `camera-reference` cluster colour/icon CSS in `src/styles.css` and its icon in `generate.py`,
+  and the `.data-table.cols-6` rule, so a restore needs no styling work.
+
+To restore: the last commit with all 6 pages is `9997ffa`. Check the deleted files back out
+(`git checkout 9997ffa -- src/content/<slug>.json utilities/tool_buildout/write_<name>.py`), and restore the hunks in
+the files above from that commit (`git diff 9997ffa -- src/build_data.py utilities/silo_linking/generate_silo_rotation.py
+utilities/google_ads_keyword_research/ utilities/seo_batch/build_keywords_list.py` shows them). Then rebuild in the
+usual order.
+
 ## AdSense
 
 Real ad units carried over from the old `legacy-bootstrap-site/` (client `ca-pub-5426315045205785`,
@@ -269,11 +302,14 @@ no-shared-core-module shape as `mic-tests.github.io`'s own script (this repo doe
 shared engine from the `coffee_can_checker_tools_project` monorepo, since it's no longer part of
 that monorepo's build).
 
-Two independent pillar clusters — Camera and Audio — covering all 44 tools:
+Two independent pillar clusters — Camera and Audio — covering all 41 tools:
 
-- **Camera** — pillar `webcam-test-online` (`index.html`), 5 sub-silos: `webcam-live-filter-preview`,
-  `use-phone-as-webcam-guide`, `webcam-video-recorder-online`, `front-camera-test-online`,
-  `webcam-mirror-vs-natural-view-test`.
+- **Camera** — pillar `webcam-test-online` (`index.html`), 4 sub-silos: `webcam-live-filter-preview`,
+  `webcam-video-recorder-online`, `front-camera-test-online`, `webcam-mirror-vs-natural-view-test`.
+  Sub-silo *i* heads supporting group *i* (image-quality tests, photo/GIF/timelapse capture, mobile
+  camera, viewers/info/FPS/resolution/latency). Until 2026-12-11 there was a 5th sub-silo,
+  `use-phone-as-webcam-guide`, heading a group of the 5 other guide pages; both were removed with the
+  article pages.
 - **Audio** — pillar `microphone-test-online`, 3 sub-silos: `speaker-test-online`,
   `online-hearing-frequency-test`, `microphone-record-playback-test`.
 
@@ -281,7 +317,7 @@ Per cluster: pillar → 1 rotating link down to a sub-silo; sub-silos → up/lef
 supporting pages → up to their sub-silo + prev/next in a chain that bridges linearly across the
 cluster's supporting groups (no wraparound).
 
-**Anchor text rotates too, not just the sentence.** `ANCHOR_VARIANTS` gives each of the 44 tools 4
+**Anchor text rotates too, not just the sentence.** `ANCHOR_VARIANTS` gives each tool 4
 hand-picked phrases — the primary keyword itself, a free/online long-tail variation, a secondary/
 related phrasing, and a contextual/LSI term grounded in what that specific tool actually measures —
 mirroring `passwordhive`'s own `ANCHOR_VARIANTS` pattern (in that project's
@@ -332,12 +368,10 @@ Three scripts under `utilities/seo_batch/`, meant to run in this order:
    `batch_run.py`-format `Tool Name | search query | output-slug` list), deriving each tool's
    primary keyword from `utilities/silo_linking/generate_silo_rotation.py`'s own `CLUSTERS`/anchor
    data rather than a second hand-maintained list. Re-run this whenever a tool is added/renamed.
-   **Only covers the 38 actual interactive-tool pages** — it skips any `site.json` nav_group whose
-   `short_label` is "Guides" (currently the 6-page "Camera Reference" group:
-   `webcam-not-working-troubleshooting-guide`, `camera-permissions-guide-windows-mac-android-ios`,
-   `webcam-resolution-standards-reference`, `camera-test-vs-webcam-test-explained`,
-   `webcam-specs-comparison-database`, `use-phone-as-webcam-guide`). Those stay hand-authored —
-   see the 2026-09-18 entry below for why.
+   **Only covers interactive-tool pages** — it skips any `site.json` nav_group whose
+   `short_label` is "Guides". None exist since the 6-page "Camera Reference" group was deleted on
+   2026-12-11; the skip stays in case it is restored (see the 2026-09-18 entry below for why guide
+   pages must stay out of the batch).
 2. **`run_batch.py --seo-optimizer-dir <path> --dangerously-skip-permissions [--limit N]`** — thin
    wrapper: shells out to that repo's own `scripts/batch_run.py` (using its `bots_venv` if present)
    against `keywords.txt`, then merges every `status: ok` slug's `output/<slug>/` into this repo via

@@ -144,20 +144,6 @@
         ]
       },
       {
-        "heading": "Camera Reference",
-        "paragraphs": [
-          "Resolution standards, spec comparisons, troubleshooting and permissions guides."
-        ],
-        "list": [
-          "<a href=\"/webcam-not-working-troubleshooting-guide\">webcam not working</a>",
-          "<a href=\"/camera-permissions-guide-windows-mac-android-ios\">camera permissions</a>",
-          "<a href=\"/webcam-resolution-standards-reference\">webcam resolution chart</a>",
-          "<a href=\"/camera-test-vs-webcam-test-explained\">camera test vs webcam test</a>",
-          "<a href=\"/webcam-specs-comparison-database\">webcam specs comparison</a>",
-          "<a href=\"/use-phone-as-webcam-guide\">use phone as webcam</a>"
-        ]
-      },
-      {
         "heading": "Audio",
         "paragraphs": [
           "Microphone, speaker, stereo, latency and hearing tests, all running locally in your browser."

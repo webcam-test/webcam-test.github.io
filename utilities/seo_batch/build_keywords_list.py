@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Generate utilities/seo_batch/keywords.txt (the batch_run.py-format keyword
-list: "Tool Name | search query | output-slug") for all 44 tools, driven by
+list: "Tool Name | search query | output-slug") for every tool page, driven by
 this repo's own data rather than a hand-maintained duplicate list.
 
 Primary keyword per tool comes from utilities/silo_linking's own
@@ -12,10 +12,11 @@ anchor text) since it's the closest thing this repo has to a canonical
 see the assertion below).
 
 Only covers actual interactive tool pages — nav_groups whose `short_label` is
-"Guides" (currently just "Camera Reference": webcam-not-working-troubleshooting-
-guide, camera-permissions-guide-windows-mac-android-ios, webcam-resolution-
-standards-reference, camera-test-vs-webcam-test-explained, webcam-specs-
-comparison-database, use-phone-as-webcam-guide) are skipped. These are guide/
+"Guides" are skipped. None exist since 2026-12-11, when the 6-page "Camera
+Reference" group (webcam-not-working-troubleshooting-guide, camera-permissions-
+guide-windows-mac-android-ios, webcam-resolution-standards-reference, camera-
+test-vs-webcam-test-explained, webcam-specs-comparison-database, use-phone-as-
+webcam-guide) was deleted; the skip stays in case a guide group is restored. These are guide/
 reference/comparison content, not a "run a test" tool, and in practice the
 /seo-optimize pipeline has mismatched them: with no distinct competitor content
 niche of their own for their keyword, it writes generic webcam-test-tool

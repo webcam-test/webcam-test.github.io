@@ -131,22 +131,6 @@
       "tools": []
     },
     {
-      "key": "camera-reference",
-      "label": "Camera Reference",
-      "short_label": "Guides",
-      "cluster": "camera-reference",
-      "tagline": "Resolution standards, spec comparisons, troubleshooting and permissions guides.",
-      "slugs": [
-        "webcam-not-working-troubleshooting-guide",
-        "camera-permissions-guide-windows-mac-android-ios",
-        "webcam-resolution-standards-reference",
-        "camera-test-vs-webcam-test-explained",
-        "webcam-specs-comparison-database",
-        "use-phone-as-webcam-guide"
-      ],
-      "tools": []
-    },
-    {
       "key": "audio",
       "label": "Audio",
       "short_label": "Audio",

@@ -45,7 +45,8 @@ GEO_TARGETS = {
 LANGUAGE_EN = "languageConstants/1000"
 
 # ── WebcamTest pages — one primary keyword per tool page ─────────────────────
-# All 44 built tools (see camera-and-audio-test-tools-specification.xlsx
+# The built tool pages (the 6 "C. Camera Reference" article pages were
+# deleted 2026-12-11 -- recover them from git history if needed). Originally all 44 built tools (see camera-and-audio-test-tools-specification.xlsx
 # "Tool Specification" sheet for name/slug/cluster; individual_websites/
 # webcamtest/utilities/tool_buildout/progress.json confirms all 44 are
 # verified/live). `keyword` is a hand-picked natural search phrase per tool,
@@ -79,13 +80,6 @@ WEBCAMTEST_PAGES = [
     {"name": "Camera Zoom Test",                   "cluster": "B. Camera Mobile",   "slug": "phone-camera-zoom-test",                    "keyword": "phone camera zoom test"},
     {"name": "Camera Orientation Test",            "cluster": "B. Camera Mobile",   "slug": "phone-camera-orientation-test",             "keyword": "phone camera orientation test"},
     {"name": "Used Phone Camera Inspection",       "cluster": "B. Camera Mobile",   "slug": "used-phone-camera-inspection-checklist",    "keyword": "check used phone camera"},
-    # C. Camera Reference
-    {"name": "Webcam Resolution Standards Reference", "cluster": "C. Camera Reference", "slug": "webcam-resolution-standards-reference",     "keyword": "webcam resolution chart"},
-    {"name": "Webcam Specs Comparison",           "cluster": "C. Camera Reference", "slug": "webcam-specs-comparison-database",          "keyword": "webcam specs comparison"},
-    {"name": "Camera Test vs Webcam Test Explained", "cluster": "C. Camera Reference", "slug": "camera-test-vs-webcam-test-explained",      "keyword": "camera test vs webcam test"},
-    {"name": "Webcam Troubleshooting Guide",       "cluster": "C. Camera Reference", "slug": "webcam-not-working-troubleshooting-guide",  "keyword": "webcam not working"},
-    {"name": "Camera Permissions Guide",           "cluster": "C. Camera Reference", "slug": "camera-permissions-guide-windows-mac-android-ios", "keyword": "camera permissions"},
-    {"name": "Use Your Phone as a Webcam",         "cluster": "C. Camera Reference", "slug": "use-phone-as-webcam-guide",                 "keyword": "use phone as webcam"},
     # D. Audio
     {"name": "Microphone Test",                    "cluster": "D. Audio",           "slug": "microphone-test-online",                    "keyword": "microphone test"},
     {"name": "Microphone Level Meter",             "cluster": "D. Audio",           "slug": "microphone-input-level-meter",              "keyword": "mic level meter"},
