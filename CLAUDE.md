@@ -524,6 +524,11 @@ copy; they hadn't made the first copy-over into this repo. `utilities/google_ads
 anchor text and `/sitemap` link text — see "Silo Linking" above) come from — was recovered the same
 way.
 
+## Google Indexing API (added 2026-12-18)
+
+`utilities/google_indexing_api/` submits the live sitemap's URLs, run by hand (not in CI). See its README. The repo is
+**public**, so the service account key there is gitignored and must never be committed. `queue.json` is tracked.
+
 ## Legacy URL redirects
 
 `src/redirects.json` maps the 16 old `legacy-bootstrap-site/` tool URLs (e.g. `/fps-checker`) to their

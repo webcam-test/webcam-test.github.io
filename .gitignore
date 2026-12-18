@@ -7,3 +7,7 @@ dist
 __pycache__/
 *.pyc
 .DS_Store
+
+# Service account keys: this repo is public, never commit them
+utilities/google_indexing_api/*.json
+!utilities/google_indexing_api/queue.json

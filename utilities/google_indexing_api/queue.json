@@ -1,0 +1,427 @@
+{
+  "urls": {
+    "https://webcam-test.github.io": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:41.484221+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:41.484221+00:00"
+    },
+    "https://webcam-test.github.io/webcam-camera-information-report": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/webcam-maximum-resolution-detector": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/mobile-camera-test-online": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/microphone-test-online": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/speaker-test-online": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/webcam-fps-frame-rate-checker": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/webcam-fullscreen-viewer": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/webcam-photo-capture-online": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/webcam-video-recorder-online": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/front-camera-test-online": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/rear-camera-test-online": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/phone-camera-resolution-checker": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/microphone-input-level-meter": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/microphone-record-playback-test": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/left-right-stereo-channel-test": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/webcam-mirror-vs-natural-view-test": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/webcam-side-by-side-comparison": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/webcam-sharpness-focus-test": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/webcam-lighting-exposure-test": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/is-my-camera-being-used-check": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/used-phone-camera-inspection-checklist": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/phone-camera-flash-torch-test": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/microphone-quality-spectrum-analyzer": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/audio-frequency-sweep-20hz-20khz": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/online-hearing-frequency-test": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/webcam-rule-of-thirds-composition-grid": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/webcam-live-filter-preview": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/webcam-low-light-noise-test": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/webcam-color-accuracy-test": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/webcam-autofocus-test": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/phone-camera-zoom-test": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/phone-camera-orientation-test": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/speaker-polarity-phase-test": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/subwoofer-bass-test-online": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/audio-latency-delay-test": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/microphone-echo-test": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/webcam-latency-delay-test": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/webcam-gif-maker-online": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/webcam-timelapse-maker-online": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/webcam-zoom-test-online": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/about": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/contact": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/sitemap": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/privacy-policy": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/terms": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    },
+    "https://webcam-test.github.io/vinitha-pu": {
+      "status": "submitted",
+      "submitted_at": "2026-12-18T04:49:42.966463+00:00",
+      "notify_time": null,
+      "error_message": null,
+      "submit_count": 1,
+      "created_at": "2026-12-18T04:49:02.063641+00:00",
+      "updated_at": "2026-12-18T04:49:42.966463+00:00"
+    }
+  }
+}
